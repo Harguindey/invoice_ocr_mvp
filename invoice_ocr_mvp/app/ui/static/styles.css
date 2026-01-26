@@ -1,0 +1,22 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f6f7fb; }
+.topbar { background: #fff; border-bottom: 1px solid #eee; padding: 18px 22px; }
+.brand { font-size: 22px; font-weight: 700; color: #1f5eff; }
+
+.container { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; padding: 22px; }
+.col { min-width: 0; }
+
+.card { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+h2 { margin: 0 0 14px 0; font-size: 18px; }
+
+input, select { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; }
+label { display: block; font-size: 13px; margin: 10px 0 6px; color: #333; }
+
+button { margin-top: 12px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #1f5eff; color: #fff; font-weight: 700; cursor: pointer; }
+.btnGreen { background: #16a34a; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full { grid-column: 1 / -1; }
+
+.status { margin-top: 10px; font-size: 13px; color: #444; white-space: pre-wrap; }
+.status.error { color: #b91c1c; }
+

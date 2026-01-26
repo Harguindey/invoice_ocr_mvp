@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invoice2Excel</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Invoice2Excel</h1>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Subir factura</h2>
+
+        <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff" />
+        <button id="btnProcess">Procesar factura</button>
+
+        <div id="status" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Revisar y corregir datos</h2>
+
+        <div class="form">
+          <label>Nº factura <input id="invoice_no" /></label>
+          <label>Fecha <input id="date" /></label>
+          <label>Emisor <input id="issuer" /></label>
+          <label>Receptor <input id="receiver" /></label>
+          <label>Base/Subtotal <input id="subtotal" /></label>
+          <label>IVA % <input id="iva_pct" /></label>
+          <label>IVA importe <input id="iva_amount" /></label>
+          <label>Total <input id="total" /></label>
+          <label>Moneda
+            <select id="currency">
+              <option value="EUR">EUR</option>
+              <option value="USD">USD</option>
+            </select>
+          </label>
+        </div>
+
+        <h3>Líneas</h3>
+        <table class="items">
+          <thead>
+            <tr>
+              <th>Qty</th>
+              <th>Descripción</th>
+              <th>Precio unit.</th>
+              <th>Importe</th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+
+        <div class="actions">
+          <button id="btnAddRow" type="button">+ Añadir línea</button>
+          <button id="btnDownload" type="button">Descargar Excel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
