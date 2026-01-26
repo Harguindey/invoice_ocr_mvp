@@ -24,7 +24,9 @@ class ExcelRequest(BaseModel):
     invoice_no: str = ""
     date: str = ""
     issuer: str = ""
+    issuer_tax_id: str = ""          # <-- NUEVO (no rompe nada)
     receiver: str = ""
+    receiver_tax_id: str = ""        # <-- NUEVO (no rompe nada)
     subtotal: str = ""
     iva_pct: str = ""
     iva_amount: str = ""
@@ -42,10 +44,10 @@ async def parse_invoice(
         raise HTTPException(status_code=400, detail="No se recibió archivo.")
 
     ext = os.path.splitext(file.filename.lower())[1]
-    if ext not in [".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"]:
+    if ext not in [".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".pdf"]:  # <-- AÑADIDO PDF
         raise HTTPException(
             status_code=400,
-            detail="Formato no soportado. Sube una imagen (PNG/JPG/WebP/TIFF).",
+            detail="Formato no soportado. Sube una imagen (PNG/JPG/WebP/TIFF) o PDF.",
         )
 
     tmp_path = None
@@ -55,18 +57,21 @@ async def parse_invoice(
             tmp.write(content)
             tmp_path = tmp.name
 
-        # Importante: esta factura mezcla etiquetas en español/inglés.
-        # Si solo usas "spa" a veces empeora. Usa ambos.
         ocr_text = ocr_file_to_text(tmp_path, prefer_lang="spa+eng")
+
+        # <-- RECOMENDADO: error semántico si OCR está vacío
+        if not ocr_text or len(ocr_text.strip()) < 20:
+            raise HTTPException(status_code=422, detail="No se pudo extraer texto útil del documento.")
 
         data = parse_invoice_fields(ocr_text)
 
         if debug:
-            # Devuelve un extracto para ver si el OCR está leyendo algo o está vacío/ruido.
             data["_debug_ocr_excerpt"] = (ocr_text or "")[:2000]
 
         return data
 
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
